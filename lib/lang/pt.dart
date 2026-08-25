@@ -97,6 +97,7 @@ const Map<String, String> pt = {
 
   // Login Screen
   'login_turn_of': 'Turno de',
+  'login_no_pin_tap': 'Toque para continuar',
 };
 
 const List<String> defaultPunishmentsPt = [

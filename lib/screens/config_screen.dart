@@ -24,6 +24,7 @@ import '../widgets/common.dart';
 import '../widgets/inputs.dart';
 import '../config/theme.dart';
 import 'login_screen.dart';
+import 'reveal_screen.dart';
 import 'punishments_screen.dart';
 
 class ConfigScreen extends StatelessWidget {
@@ -100,7 +101,7 @@ class ConfigScreen extends StatelessWidget {
                 text: lang.translate('config_btn_start'), // <--- Texto dinámico
                 onPressed: () {
                   game.startGame();
-                  // Usamos pushAndRemoveUntil para reiniciar la pila de navegación
+                  // Her zaman LoginScreen'e git ki sıra kimde belli olsun
                   Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(builder: (_) => const LoginScreen()),

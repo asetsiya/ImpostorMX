@@ -96,7 +96,8 @@ const Map<String, String> tr = {
   'voting_btn_confirm': 'KABUL',
 
   // Login Screen
-  'login_turn_of': 'Kapat',
+  'login_turn_of': 'SIRA KİMDE?',
+  'login_no_pin_tap': 'GEÇMEK İÇİN DOKUN',
 };
 
 const List<String> defaultPunishmentsTr = [

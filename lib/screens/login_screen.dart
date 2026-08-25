@@ -146,41 +146,77 @@ class _LoginScreenState extends State<LoginScreen>
   Widget build(BuildContext context) {
     final p = Provider.of<GameProvider>(context).getCurrentPlayer();
     final lang = Provider.of<LanguageProvider>(context);
+    final hasPin = p.pin.isNotEmpty;
 
     return Scaffold(
-      body: GameBackground(
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isTablet = constraints.maxWidth > 600;
-              final contentWidth = isTablet
-                  ? constraints.maxWidth * 0.55
-                  : constraints.maxWidth;
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          if (!hasPin && !_isSuccess) {
+            _handleSuccess();
+          }
+        },
+        child: GameBackground(
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isTablet = constraints.maxWidth > 600;
+                final contentWidth = isTablet
+                    ? constraints.maxWidth * 0.55
+                    : constraints.maxWidth;
 
-              return Center(
-                child: SizedBox(
-                  width: contentWidth,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: constraints.maxWidth * 0.06,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        _buildHeader(lang, p, constraints),
-                        SizedBox(height: constraints.maxHeight * 0.05),
-                        _buildPinIndicators(constraints),
-                        SizedBox(height: constraints.maxHeight * 0.06),
-                        _buildNumpad(p, constraints),
-                      ],
+                return Center(
+                  child: SizedBox(
+                    width: contentWidth,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: constraints.maxWidth * 0.06,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _buildHeader(lang, p, constraints),
+                          SizedBox(height: constraints.maxHeight * 0.05),
+                          if (hasPin) ...[
+                            _buildPinIndicators(constraints),
+                            SizedBox(height: constraints.maxHeight * 0.06),
+                            _buildNumpad(p, constraints),
+                          ] else ...[
+                            _buildNoPinPrompt(lang, constraints),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildNoPinPrompt(LanguageProvider lang, BoxConstraints constraints) {
+    return Column(
+      children: [
+        Icon(
+          Icons.touch_app,
+          color: AppColors.accent.withOpacity(0.5),
+          size: constraints.maxWidth * 0.15,
+        ),
+        SizedBox(height: constraints.maxHeight * 0.02),
+        Text(
+          lang.translate('login_no_pin_tap') ?? "DOKUN VE DEVAM ET",
+          style: TextStyle(
+            fontFamily: 'Bungee',
+            fontSize: constraints.maxWidth * 0.05,
+            color: Colors.white70,
+            letterSpacing: 2,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 

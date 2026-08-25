@@ -96,7 +96,8 @@ const Map<String, String> en = {
   'voting_btn_confirm': 'CONFIRM',
 
   // Login Screen
-  'login_turn_of': 'Turn of',
+  'login_turn_of': 'Whose turn is it?',
+  'login_no_pin_tap': 'TOUCH TO CONTINUE',
 };
 
 const List<String> defaultPunishmentsEn = [

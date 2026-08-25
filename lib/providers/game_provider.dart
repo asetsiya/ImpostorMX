@@ -244,8 +244,7 @@ class GameProvider with ChangeNotifier {
     if (idx == -1) return false;
     final p = players[idx];
     if (p.name.trim().isNotEmpty &&
-        p.pin.length == 4 &&
-        RegExp(r'^[0-9]+$').hasMatch(p.pin)) {
+        (p.pin.isEmpty || (p.pin.length == 4 && RegExp(r'^[0-9]+$').hasMatch(p.pin)))) {
       players[idx].isLocked = true;
       Vibration.vibrate(pattern: GameConstants.hapticSuccess);
       notifyListeners();

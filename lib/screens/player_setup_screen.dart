@@ -123,10 +123,11 @@ class _PlayerRow extends StatelessWidget {
                 Text(player.name, style: AppTheme.heading(18)),
               ],
             ),
-            const Text(
-              "••••",
-              style: TextStyle(color: Colors.white30, letterSpacing: 4),
-            ),
+            if (player.pin.isNotEmpty)
+              const Text(
+                "••••",
+                style: TextStyle(color: Colors.white30, letterSpacing: 4),
+              ),
           ],
         ),
       );

@@ -97,6 +97,7 @@ const Map<String, String> de = {
 
   // Login Screen
   'login_turn_of': 'An der Reihe ist',
+  'login_no_pin_tap': 'Zum Fortfahren tippen',
 };
 
 const List<String> defaultPunishmentsDe = [
